@@ -1,31 +1,23 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import opentype from "opentype.js";
-import type { FontRole, OutlinedText, TextOutliner, TextStyle } from "../application/ports.js";
-import { num } from "../application/svg-markup.js";
+import type { FontRole, Outline, Point, TextOutliner, TextStyle } from "../application/ports.js";
+import { compactPath } from "./compact-path.js";
 
 export type FontFiles = Readonly<Record<FontRole, string>>;
 
-/**
- * Serialises glyph commands ourselves: opentype.js 2.0 `toPathData` emits NaN for some rounded coordinates,
- * which silently truncates the rest of the path in every renderer.
- */
-function pathData(path: opentype.Path): string {
-  return path.commands
-    .map((command) => {
-      switch (command.type) {
-        case "M":
-        case "L":
-          return `${command.type}${num(command.x)} ${num(command.y)}`;
-        case "Q":
-          return `Q${num(command.x1)} ${num(command.y1)} ${num(command.x)} ${num(command.y)}`;
-        case "C":
-          return `C${num(command.x1)} ${num(command.y1)} ${num(command.x2)} ${num(command.y2)} ${num(command.x)} ${num(command.y)}`;
-        case "Z":
-          return "Z";
-      }
-    })
-    .join("");
+function pointsOf(command: opentype.PathCommand): readonly Point[] {
+  switch (command.type) {
+    case "M":
+    case "L":
+      return [command];
+    case "Q":
+      return [{ x: command.x1, y: command.y1 }, command];
+    case "C":
+      return [{ x: command.x1, y: command.y1 }, { x: command.x2, y: command.y2 }, command];
+    case "Z":
+      return [];
+  }
 }
 
 export class OpentypeOutliner implements TextOutliner {
@@ -43,25 +35,24 @@ export class OpentypeOutliner implements TextOutliner {
   }
 
   measure(text: string, style: TextStyle): number {
-    return this.font(style.role).getAdvanceWidth(text, style.size, this.options(style));
+    return this.fontFor(text, style.role).getAdvanceWidth(text, style.size, this.options(style));
   }
 
-  outline(text: string, x: number, baseline: number, style: TextStyle): OutlinedText {
-    const font = this.font(style.role);
-    const options = this.options(style);
-    return {
-      d: pathData(font.getPath(text, x, baseline, style.size, options)),
-      width: font.getAdvanceWidth(text, style.size, options),
-    };
+  outline(text: string, x: number, baseline: number, style: TextStyle): Outline {
+    const { commands } = this.fontFor(text, style.role).getPath(text, x, baseline, style.size, this.options(style));
+    return { d: compactPath(commands), points: commands.flatMap(pointsOf) };
   }
 
   private options(style: TextStyle): opentype.RenderOptions {
     return { kerning: true, ...(style.letterSpacing === undefined ? {} : { letterSpacing: style.letterSpacing }) };
   }
 
-  private font(role: FontRole): opentype.Font {
+  /** A letter the font does not have would come out as an empty box in the picture, so it stops the build. */
+  private fontFor(text: string, role: FontRole): opentype.Font {
     const font = this.fonts.get(role);
-    if (font === undefined) throw new Error(`No font registered for role ${role}`);
+    if (font === undefined) throw new Error(`No font registered for the role ${role}`);
+    const missing = [...text].filter((char) => !font.hasChar(char));
+    if (missing.length > 0) throw new Error(`The ${role} font has no letters for "${missing.join("")}" in "${text}"`);
     return font;
   }
 }

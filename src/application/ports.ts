@@ -1,10 +1,6 @@
-export type FontRole = "display" | "heading" | "mono";
+import type { Availability } from "../domain/availability.js";
 
-export interface OutlinedText {
-  /** SVG path data with the glyphs placed at the requested origin. */
-  readonly d: string;
-  readonly width: number;
-}
+export type FontRole = "display" | "heading";
 
 export interface TextStyle {
   readonly role: FontRole;
@@ -13,16 +9,32 @@ export interface TextStyle {
   readonly letterSpacing?: number;
 }
 
+export interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface Outline {
+  /** SVG path data. It starts with an absolute move, so outlines can be joined into one path. */
+  readonly d: string;
+  /** Every point of the curves with their handles: the edges of what is really drawn, not of the advance width. */
+  readonly points: readonly Point[];
+}
+
 /** Images are served by GitHub without access to web fonts, so every text becomes outlines. */
 export interface TextOutliner {
   measure(text: string, style: TextStyle): number;
-  outline(text: string, x: number, baseline: number, style: TextStyle): OutlinedText;
+  outline(text: string, x: number, baseline: number, style: TextStyle): Outline;
 }
 
 export interface ImageSource {
   /** Returns the image as a data URI, so the SVG stays self-contained. */
   dataUri(path: string): Promise<string>;
-  size(path: string): Promise<{ width: number; height: number }>;
+}
+
+export interface AvailabilityProbe {
+  /** Asks every site and counts the ones that answered. */
+  check(sites: readonly string[]): Promise<Availability>;
 }
 
 export interface Artifact {
@@ -30,7 +42,12 @@ export interface Artifact {
   readonly content: string;
 }
 
+export interface Publication {
+  readonly written: readonly string[];
+  readonly removed: readonly string[];
+}
+
 export interface ArtifactSink {
-  /** Writes only changed files and reports which ones changed. */
-  publish(artifacts: readonly Artifact[]): Promise<readonly string[]>;
+  /** Writes only what has changed, and removes the images that are not among the artifacts any more. */
+  publish(artifacts: readonly Artifact[]): Promise<Publication>;
 }

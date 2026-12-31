@@ -1,35 +1,57 @@
-# Design tokens for the generated images. Every color in an image comes from here.
+# Colors of the house shell: day for the light GitHub theme, night for the dark one.
 
 light:
-  surface: "#FFFFFF"
-  surfaceSunken: "#F3F6F5"
-  border: "#E1E7E4"
-  ink: "#101618"
-  muted: "#59666B"
-  accent: "#0D7F5C"
-  accentSoft: "#DDF1E9"
-  line: "#C7D4CF"
-  dot: "#DCE4E1"
-  frame: "#FFFFFF"
-  frameBar: "#EEF2F0"
-  deviceBody: "#111719"
-  shadow: "#0F2A22"
-  shadowOpacity: 0.16
-  activity: ["#E6ECEA", "#B4E2CD", "#68C59D", "#1E9D6D", "#0B6E50"]
+  line: "#1C2230"
+  lineShade: "#10141F"
+  trim: "#3D4761"
+  joint: "#4A5268"
+  sky: "#CBE3F6"
+  onSky: "#1C2230"
+  sign: { face: "#1C2230", side: "#F07A33", off: "#4A5268" }
+  tag: { face: "#EDF1F7", side: "#C6D0DE" }
+  keys:
+    primary: { face: "#FF8A3C", side: "#C75A14", ink: "#2A1204" }
+    neutral: { face: "#FFFFFF", side: "#A9B3C2", ink: "#1C2230" }
+    secondary: { face: "#DDE3EB", side: "#B3BCC9", ink: "#3C475C" }
+  steel: "#7A879C"
+  steelShade: "#566278"
+  concrete: "#CDD4DE"
+  concreteShade: "#AEB7C5"
+  concreteJoint: "#97A1B1"
+  soil: "#C39A6E"
+  soilDeep: "#A97E54"
+  stone: "#D9BB94"
+  stoneShade: "#C2A077"
+  online: "#16A765"
+  pipes:
+    - { tube: "#FF8A3C", shade: "#D96A20", light: "#FFF0E0" }
+    - { tube: "#4DD6A2", shade: "#2FA87B", light: "#E2FFF4" }
+    - { tube: "#5AA9FF", shade: "#3683D6", light: "#E8F3FF" }
 
 dark:
-  surface: "#0F1517"
-  surfaceSunken: "#0A0F11"
-  border: "#1F2B2F"
-  ink: "#EEF3F2"
-  muted: "#8E9CA1"
-  accent: "#3DDC97"
-  accentSoft: "#123629"
-  line: "#2B3B40"
-  dot: "#1A262A"
-  frame: "#161E21"
-  frameBar: "#1D282C"
-  deviceBody: "#2A3438"
-  shadow: "#000000"
-  shadowOpacity: 0.5
-  activity: ["#1A2427", "#174C38", "#1F7D57", "#2DB57D", "#4BE6A3"]
+  line: "#EFE6D2"
+  lineShade: "#CFC4AB"
+  trim: "#C6BA9D"
+  joint: "#B9AF99"
+  sky: "#17223C"
+  onSky: "#EFE6D2"
+  sign: { face: "#FFE2A8", side: "#C2601F", off: "#8A6A48" }
+  tag: { face: "#2A3650", side: "#1A2338" }
+  keys:
+    primary: { face: "#FF8A3C", side: "#C75A14", ink: "#2A1204" }
+    neutral: { face: "#4B5870", side: "#374257", ink: "#FFF6E3" }
+    secondary: { face: "#374358", side: "#262F40", ink: "#C3CDDC" }
+  steel: "#7A879C"
+  steelShade: "#566278"
+  concrete: "#2C3546"
+  concreteShade: "#212938"
+  concreteJoint: "#171D29"
+  soil: "#47352A"
+  soilDeep: "#38291F"
+  stone: "#5F4B3E"
+  stoneShade: "#4C3B31"
+  online: "#4DD6A2"
+  pipes:
+    - { tube: "#FF8A3C", shade: "#D96A20", light: "#FFF0E0" }
+    - { tube: "#4DD6A2", shade: "#2FA87B", light: "#E2FFF4" }
+    - { tube: "#5AA9FF", shade: "#3683D6", light: "#E8F3FF" }

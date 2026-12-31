@@ -1,168 +1,65 @@
 # Single source of truth for the profile. `pnpm generate` builds README.md and every image from this file.
 
-identity:
+owner:
+  login: Mr-V1be
   name: Evgeniy Gospodarik
-  role: Senior Full Stack Engineer
-  promise: I build the whole product, one reliable backend and every client on top of it.
-  facts:
-    - 7+ years in production
-    - Remote, UTC+4
-    - Open to full-time roles and freelance projects
+headline: Full-stack developer
+availability: Open to projects
 
-contacts:
-  - label: Telegram
-    url: https://t.me/MrV1be
-  - label: CV
-    url: https://github.com/Mr-V1be/Mr-V1be/releases/latest/download/Evgeniy_Gospodarik_CV.pdf
-  - label: Резюме
-    url: https://github.com/Mr-V1be/Mr-V1be/releases/latest/download/Evgeniy_Gospodarik_CV_RU.pdf
-
-banner:
-  core: Backend
-  caption: 7+ years · remote · UTC+4
-
-# Every visible phrase of the README lives here, so wording changes never touch the code.
-copy:
-  generatedNotice: Generated from profile/profile.yaml by pnpm generate. Edit the data, not this file.
-  bannerAlt: Evgeniy Gospodarik, Senior Full Stack Engineer. One backend serving web, iOS and Android, Telegram, desktop and store clients.
-  build: What I build
-  showcaseAlt: Screens of live projects cycling in a browser and a phone, among them the Cedarline 3D configurator, the Spotmatch Mini App, Flux Sandbox and Gem Finder.
-  liveDemo: Live demo
-  nda: client work under NDA
-  privateCode: private code
-  work: How I work
-  activity: Activity
-  activityAlt: Contributions over the last year, including private client work, as a 3D chart.
-  activityTotal: contributions in the last year
-  activityNote: private client work included as anonymous counts
-  openSource: Open source
-
-# Projects that can be shown; platforms and the showcase refer to them by id.
-projects:
-  - id: cedarline
-    name: Cedarline
-    summary: house builder site with a real-time 3D configurator, estimates in the visitor's currency and a CMS
-    stack: [Next.js, Payload CMS, React Three Fiber, PostgreSQL]
-    repo: https://github.com/Mr-V1be/cedarline
-    demo: https://kedrovnik.46-62-170-144.sslip.io/en
-  - id: gemfinder
-    name: Gem Finder
-    summary: Telegram gift market analytics with scans below the floor, heatmaps and presets
-    stack: [React, Tailwind CSS, Node.js, Express]
-    demo: https://gemfinder.46-62-170-144.sslip.io
-  - id: spotmatch
-    name: Spotmatch
-    summary: Mini App for dating and meeting people nearby, with geo search, likes and chats
-    stack: [React, FastAPI, PostgreSQL, PostGIS]
-  - id: slotwise
-    name: Slotwise
-    summary: online booking with a Mini App, a bot, a business cabinet and a site widget
-    stack: [NestJS, React, grammY, PostgreSQL]
-    repo: https://github.com/Mr-V1be/slotwise
-    demo: https://mestechko.tehniki.tech
-  - id: footnote
-    name: Footnote
-    summary: B2B document compliance checks with retrieval, AI fixes and audit trails
-    stack: [FastAPI, Next.js, Keycloak, pgvector]
-    repo: https://github.com/Mr-V1be/footnote
-    demo: https://snoska.tehniki.tech
-  - id: flux-sandbox
-    name: Flux Sandbox
-    summary: falling-sand cellular automaton with a thermal field and 54 reactive materials
-    stack: [TypeScript, Canvas, Vite]
-    repo: https://github.com/Mr-V1be/flux-sandbox
-    demo: https://mr-v1be.github.io/flux-sandbox/
-
-# Order matters: it is the order of the banner nodes and of the README list.
-platforms:
+# Floors of the house from the top. The scene with the same id lives in src/application/house/floors.
+skills:
   - id: web
     title: Web apps
-    node: Web
-    projects: [cedarline, gemfinder]
-  - id: telegram
-    title: Telegram bots and Mini Apps
-    node: Telegram
-    projects: [spotmatch, slotwise]
-  - id: backend-ai
-    title: Backend and AI
-    projects: [footnote]
+    lines: ["Online stores, dashboards,", "CRM, client portals, booking"]
+  - id: automation
+    title: Automation and AI
+    lines: ["Documents, leads and reports,", "integrations between your tools"]
   - id: mobile
-    title: iOS and Android
-    node: iOS · Android
-    nda:
-      summary: booking client and staff apps with offline sync, encrypted storage and store releases
-      stack: [React Native, Expo, SQLCipher]
-  - id: ecommerce
-    title: E-commerce
-    node: Store
-    nda:
-      summary: a Shopify app, a WooCommerce plugin and a multi-seller Laravel marketplace
-      stack: [Shopify, WooCommerce, Laravel]
+    title: Bots and mobile
+    lines: ["iOS and Android apps,", "Telegram bots, Mini Apps"]
   - id: desktop
-    title: Desktop
-    node: Desktop
-    nda:
-      summary: file processing and sync for Windows, macOS and Linux with signed auto-updates
-      stack: [Electron, SQLite, electron-builder]
-  - id: graphics
-    title: Graphics and simulation
-    projects: [flux-sandbox]
+    title: Desktop apps
+    lines: ["Windows, macOS and Linux,", "offline mode, auto-updates"]
+  - id: games
+    title: Games
+    lines: ["Browser and desktop games,", "from first idea to release"]
+  - id: backend
+    title: Backend
+    lines: ["APIs, databases, payments,", "backups, monitoring"]
 
-# Devices of the showcase, left to right; each device cycles through its slides.
-showcase:
-  - device: browser
-    slides:
-      - project: cedarline
-        image:
-          light: assets/projects/cedarline-configurator-light.webp
-          dark: assets/projects/cedarline-configurator-dark.webp
-      - project: flux-sandbox
-        image:
-          light: assets/projects/flux-sandbox.webp
-      - project: footnote
-        image:
-          light: assets/projects/footnote-landing-light.webp
-          dark: assets/projects/footnote-landing-dark.webp
-  - device: phone
-    slides:
-      - project: slotwise
-        image:
-          light: assets/projects/slotwise-booking.webp
-      - project: spotmatch
-        image:
-          light: assets/projects/spotmatch-discover.webp
-      - project: slotwise
-        image:
-          light: assets/projects/slotwise-review.webp
-  - device: browser
-    slides:
-      - project: gemfinder
-        image:
-          light: assets/projects/gemfinder-analysis-light.webp
-          dark: assets/projects/gemfinder-analysis-dark.webp
-      - project: slotwise
-        image:
-          light: assets/projects/slotwise-schedule-light.webp
-          dark: assets/projects/slotwise-schedule-dark.webp
-      - project: gemfinder
-        image:
-          light: assets/projects/gemfinder-results-light.webp
-          dark: assets/projects/gemfinder-results-dark.webp
+# Buttons under the house, `short` is for a phone. The roof leads to the first one too.
+actions:
+  - id: telegram
+    label: Chat on Telegram
+    short: Telegram
+    icon: send
+    tone: primary
+    url: https://t.me/MrV1be
+  - id: cv
+    label: Download CV
+    short: CV
+    icon: document
+    tone: neutral
+    url: https://github.com/Mr-V1be/Mr-V1be/releases/latest/download/Evgeniy_Gospodarik_CV.pdf
+  - id: cv-ru
+    label: CV in Russian
+    short: Russian CV
+    icon: document
+    tone: secondary
+    url: https://github.com/Mr-V1be/Mr-V1be/releases/latest/download/Evgeniy_Gospodarik_CV_RU.pdf
 
-principles:
-  - title: Architecture first
-    text: clear domain boundaries, registries instead of hardcode, one source of truth.
-  - title: Correct where money moves
-    text: transactions, idempotent operations and reconciliation for payments, bookings and stock.
-  - title: Tested and observable
-    text: contract tests on critical paths, CI on every push, structured logs and error tracking.
-  - title: Shipped, not just written
-    text: Docker, CI/CD, backups and a runbook for every project I hand over.
+# The floor of this skill shows how many of these sites answer right now.
+monitoring:
+  skill: backend
+  label: "{up} of {total} sites online"
+  sites:
+    - https://kedrovnik.46-62-170-144.sslip.io/en
+    - https://gemfinder.46-62-170-144.sslip.io
+    - https://mestechko.tehniki.tech
+    - https://snoska.tehniki.tech
 
-openSource:
-  - repo: floze-the-genius/opencode-multi-auth-codex
-    summary: 5 merged pull requests, a local auth dashboard and usage-based rate limits
+# Images with live facts are published here, one commit without history. Never a branch with code.
+liveBranch: output
 
-activity:
-  owner: Mr-V1be
-  branch: output
+# The first line of README.md, a comment that only editors see.
+generatedNotice: Generated from profile/profile.yaml by pnpm generate. Edit the data, not this file.

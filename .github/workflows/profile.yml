@@ -4,63 +4,69 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/**"
+      - "assets/fonts/**"
+      - "assets/scenes/**"
       - "profile/**"
       - "src/**"
-      - "assets/fonts/**"
-      - "assets/projects/**"
+      - ".nvmrc"
       - "package.json"
       - "pnpm-lock.yaml"
+      - "tsconfig.json"
   schedule:
-    # An odd minute avoids the top-of-the-hour queue where scheduled runs get delayed or dropped.
-    - cron: "37 3 * * *"
+    # Refreshes the number of sites online. GitHub starts scheduled runs when it has room for them, often hours later.
+    - cron: "37 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: profile
   cancel-in-progress: false
 
+env:
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
 jobs:
   readme:
     name: README and images
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 4
     steps:
+      # A run that waited in the queue has to see what the run before it has committed.
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
+        with:
+          ref: main
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+        if: github.event_name != 'schedule'
       - run: pnpm generate
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit regenerated files
+      # Before the README, so the page never links to an image that is not there yet.
+      - name: Publish live images
+        run: .github/scripts/publish-live.sh "$(yq .liveBranch profile/profile.yaml)"
+      - name: Commit README and images
         run: |
-          if git diff --quiet -- README.md assets/generated; then
+          git add --all README.md assets/generated
+          if git diff --cached --quiet; then
             echo "Nothing changed"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/generated
-          git commit -m "chore(profile): regenerate README and images"
-          git push
-      # Live images go to their own branch, named in profile.yaml, so the daily refresh stays out of the main history.
-      - name: Publish live images
+          git commit --quiet -m "chore(profile): regenerate README and images"
+          git pull --quiet --rebase origin main
+          git push --quiet origin main
+      # GitHub turns the schedule off after 60 days without commits; enabling the workflow again starts the count anew.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          BRANCH=$(node --input-type=module -e "import { parse } from 'yaml'; import { readFileSync } from 'node:fs'; console.log(parse(readFileSync('profile/profile.yaml', 'utf8')).activity.branch)")
-          TARGET="${RUNNER_TEMP}/live-branch"
-          mkdir -p "$TARGET" && cp -r live "$TARGET/"
-          cd "$TARGET"
-          git init -q -b "$BRANCH"
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "chore(profile): refresh live images"
-          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/profile.yml/enable"
